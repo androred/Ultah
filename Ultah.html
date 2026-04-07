@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Selamat Ulang Tahun Amyyy</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* === BAGIAN CSS (GAYA TAMPILAN) === */
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #1a0b2e; /* Warna latar belakang ungu gelap yang romantis */
+            overflow: hidden; /* Mencegah munculnya scrollbar */
+        }
+
+        .content {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%); 
+            text-align: center;
+            color: #ffffff; 
+            z-index: 10; 
+            width: 90%;
+            /* Batasi lebar maksimal agar di layar besar tetap terlihat rapi */
+            max-width: 800px; 
+        }
+
+        h1 {
+            /* Menggunakan font estetik bersambung */
+            font-family: 'Great Vibes', cursive;
+            font-size: 4rem; /* Ukuran diperbesar sedikit untuk font bersambung */
+            font-weight: normal;
+            margin-bottom: 15px;
+            color: #ffb3c6; 
+            min-height: 4.5rem; 
+            /* Menerapkan animasi glitter */
+            animation: glitter 2s infinite alternate;
+        }
+
+        p {
+            /* Menggunakan font modern yang bersih */
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 1.8;
+            color: #f8f9fa;
+            min-height: 5rem; 
+        }
+
+        /* Menambahkan efek kursor berkedip layaknya sedang mengetik */
+        .cursor::after {
+            content: '|';
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        /* === ANIMASI GLITTER UNTUK JUDUL === */
+        @keyframes glitter {
+            0% { 
+                text-shadow: 0 0 10px rgba(255, 179, 198, 0.5), 0 0 20px rgba(255, 179, 198, 0.3);
+                color: #ffb3c6;
+            }
+            50% {
+                text-shadow: 0 0 15px rgba(255, 255, 255, 0.8), 0 0 30px rgba(255, 143, 171, 0.6), 0 0 40px rgba(255, 179, 198, 0.4);
+                color: #ffffff; /* Berubah sedikit lebih putih agar tampak bersinar */
+            }
+            100% { 
+                text-shadow: 0 0 10px rgba(255, 179, 198, 0.5), 0 0 20px rgba(255, 179, 198, 0.3);
+                color: #ffb3c6;
+            }
+        }
+
+        #tsparticles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: 1; 
+        }
+
+        /* === MEDIA QUERY UNTUK RESPONSIVITAS DI HANDPHONE === */
+        @media screen and (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem; /* Ukuran font judul dikecilkan untuk HP */
+                min-height: 3.5rem;
+            }
+            p {
+                font-size: 1.1rem; /* Ukuran font pesan dikecilkan untuk HP */
+                min-height: 6rem;
+            }
+        }
+
+        @media screen and (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem; /* Dikecilkan lagi untuk layar HP yang sangat kecil */
+                min-height: 3rem;
+            }
+            p {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="tsparticles"></div>
+
+    <div class="content">
+        <h1 id="judul" class="cursor"></h1>
+        <p id="pesan"></p>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@2/tsparticles.bundle.min.js"></script>
+    
+    <script>
+        // === BAGIAN EFEK MENGETIK ===
+        
+        // Teks yang akan diketik
+        const teksJudul = "Selamat Ulang Tahun, Amyyy ❤";
+        const teksPesan = "Barakallah fii umrik Amyyy, Semoga kamu makin dewasa dan makin cantik.^Makasih yaa udah jadi bagian dari perjalanan hidup aku, lovee youuu♡";
+        
+        // Kecepatan mengetik (dalam milidetik)
+        const kecepatanJudul = 100;
+        const kecepatanPesan = 60;
+        
+        let indexJudul = 0;
+        let indexPesan = 0;
+
+        function ketikJudul() {
+            if (indexJudul < teksJudul.length) {
+                document.getElementById("judul").innerHTML += teksJudul.charAt(indexJudul);
+                indexJudul++;
+                setTimeout(ketikJudul, kecepatanJudul);
+            } else {
+                document.getElementById("judul").classList.remove("cursor");
+                document.getElementById("pesan").classList.add("cursor");
+                setTimeout(ketikPesan, 500);
+            }
+        }
+
+        function ketikPesan() {
+            if (indexPesan < teksPesan.length) {
+                let karakter = teksPesan.charAt(indexPesan);
+                
+                if (karakter === '^') {
+                    document.getElementById("pesan").innerHTML += "<br>";
+                } else {
+                    document.getElementById("pesan").innerHTML += karakter;
+                }
+                
+                indexPesan++;
+                setTimeout(ketikPesan, kecepatanPesan);
+            }
+        }
+
+        window.onload = function() {
+            ketikJudul();
+        };
+
+        // === BAGIAN PARTIKEL HATI ===
+        tsParticles.load("tsparticles", {
+            particles: {
+                number: {
+                    value: 60,
+                    density: {
+                        enable: true,
+                        value_area: 800
+                    }
+                },
+                color: {
+                    value: ["#ffb3c6", "#ffffff", "#ff8fab"]
+                },
+                shape: {
+                    type: "character",
+                    options: {
+                        character: {
+                            value: "❤",
+                            font: "Verdana",
+                            weight: "bold"
+                        }
+                    }
+                },
+                opacity: {
+                    value: 0.8,
+                    random: true
+                },
+                size: {
+                    value: { min: 10, max: 22 },
+                    random: true
+                },
+                move: {
+                    enable: true,
+                    speed: 1.5,
+                    direction: "top",
+                    random: true,
+                    straight: false,
+                    outModes: {
+                        default: "out"
+                    }
+                },
+                links: {
+                    enable: false
+                }
+            },
+            interactivity: {
+                events: {
+                    onHover: {
+                        enable: true,
+                        mode: "repulse"
+                    },
+                    onClick: {
+                        enable: true,
+                        mode: "push"
+                    }
+                },
+                modes: {
+                    repulse: {
+                        distance: 80
+                    },
+                    push: {
+                        quantity: 5
+                    }
+                }
+            },
+            detectRetina: true
+        });
+    </script>
+</body>
+</html>
